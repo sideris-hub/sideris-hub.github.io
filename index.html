@@ -1,28 +1,135 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sofa Sideris: машинное обучение, анализ данных и другие проекты</title>
-<meta name="description" content="Sofa Sideris: машинное обучение и анализ данных. Рекомендации, A/B-эксперименты, AI-агенты, а ещё Telegram-боты и открытки. Описания и контакты.">
+<meta name="description" content="Sofa Sideris: машинное обучение и анализ данных. Рекомендации, A/B-эксперименты, AI-агенты, а ещё Telegram-боты, открытки и календарь настроения.">
 <link rel="canonical" href="https://sideris-hub.github.io/">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;700;800&display=swap">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="Sofa Sideris"><meta property="og:description" content="Машинное обучение, анализ данных и боты с характером."><meta property="og:url" content="https://sideris-hub.github.io/"><meta property="og:image" content="https://sideris-hub.github.io/img/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f4553a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23f4553a'/><path d='M0 24h32v4H0z' fill='%23152a3a'/><path d='M0 28h32v4H0z' fill='%23f5b52e'/><path d='M8 14.5q2.6-3 5 0M19 14.5q2.6-3 5 0' fill='none' stroke='%2317120f' stroke-width='2.6' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@900&family=Geologica:wght@400;600;800&family=Onest:wght@800&family=PT+Serif:wght@700&family=Martian+Mono:wdth,wght@75,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-body{margin:0;background:#1d4b39;color:#f2f6ef;font:18px/1.55 Onest,system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:72px 24px}
-h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.1;letter-spacing:-.025em;margin:0}.in{font-size:1.2rem;margin:20px 0 0;color:#f2f6ef}.k{font-size:1.15rem;font-weight:700;margin:56px 0 14px;color:#f2f6ef}h3{font-size:1.5rem;line-height:1.2;margin:0 0 8px}
-article{border-top:1px solid #4b7564;padding:26px 0}
-p{margin:0;color:#d5e2d6}
-a{color:inherit;text-underline-offset:.2em}h3 a{color:#d9f24b}a:focus-visible{outline:3px solid #d9f24b;outline-offset:3px}
-footer{border-top:1px solid #4b7564;padding-top:26px}
-</style></head><body><main>
-<h1>Sofa Sideris</h1>
-<p class="in">Занимаюсь машинным обучением и анализом данных: рекомендации, A/B-эксперименты, AI-агенты. Учусь в ШАД МТС.</p>
-<h2 class="k">Машинное обучение</h2>
-<article><h3><a href="/shad-intensives/">Эксперименты, рекомендации и защита AI-агентов</a></h3><p>Мои решения с двух интенсивов Школы анализа данных Яндекса, с графиками и сертификатами.</p></article>
-<article><h3><a href="/claude-courses/">Курсы Anthropic о Claude</a></h3><p>13 сертификатов: API, MCP, Claude Code и работа с моделью в облаках.</p></article>
-<h2 class="k">Другие проекты</h2>
-<article><h3><a href="/kinolog-bot/">Бот для кинолога</a></h3><p>Рассказывает об услугах, собирает анкету о собаке и сразу присылает её кинологу.</p></article>
-<article><h3><a href="/reminder-bot/">Бот с напоминаниями и чёрным юмором</a></h3><p>Понимает «завтра в 10 позвонить маме», напоминает и не отстаёт, пока не сделаешь. Осторожно: матерится.</p></article>
-<article><h3><a href="/chto-upalo-bot/">Бот с мониторингом сайтов</a></h3><p>Присылаешь адрес, и бот пишет, когда сайт упал, когда поднялся и сколько лежал.</p></article>
-<article><h3><a href="/happy/">happy</a></h3><p>Открытки из живого ASCII.</p></article>
-<article><h3><a href="/quietly/">quietly</a></h3><p>Доска задач и календарь настроения, нарисованные карандашом.</p></article>
-<footer><p>Telegram: <a href="https://t.me/siderisSA">@siderisSA</a> · <a href="https://github.com/sideris-hub">GitHub</a></p></footer>
-</main></body></html>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f4553a;color:#17120f;font:18px/1.5 Geologica,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,p,ol{margin:0;padding:0}a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.in{--pad:clamp(20px,4.4vw,64px);padding-inline:var(--pad);max-width:1440px;margin:0 auto;position:relative}
+
+/* имя стоит на первой полосе, как на полке */
+header .in{padding-top:clamp(22px,3vw,40px);max-width:none}
+.top{display:flex;justify-content:space-between;gap:24px 60px;align-items:start}
+.top p{max-width:29em;font-size:clamp(1.05rem,1.5vw,1.35rem);line-height:1.42}
+.top nav{display:flex;gap:22px;white-space:nowrap;font-weight:600}
+h1{font:900 24.6vw/.7 "Sofia Sans Extra Condensed",Impact,sans-serif;letter-spacing:-.012em;white-space:nowrap;margin:clamp(40px,6vw,90px) 0 0 -.03em;margin-bottom:-.028em}
+
+.p{position:relative}.p .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 5vw;align-items:center;padding-block:clamp(44px,5.4vw,78px)}
+.p h3{line-height:1.02;text-wrap:balance}.p h3 a{text-decoration:none}.p h3 a::after{content:"";position:absolute;inset:0;z-index:2}
+.p h3 a:hover{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em}
+.p h3 a:focus-visible{outline:0}.p h3 a:focus-visible::after{outline:4px solid currentColor;outline-offset:-10px}
+.p p{margin-top:18px;max-width:31em;text-wrap:pretty}.p .go{position:relative;z-index:3;display:inline-block;margin-top:18px;font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* эксперименты */
+.ml{background:#152a3a;color:#eef4f8}.ml h3{font:800 clamp(2rem,4vw,3.7rem)/1.04 Geologica}
+.ml .in{padding-block:clamp(56px,7vw,110px)}.ml p{color:#c3d1db}
+.ci{list-style:none;position:relative;font-size:.95rem}
+.ci li{position:relative;height:62px;color:#a9bac6}.ci li+li{margin-top:10px}
+.ci i{position:absolute;top:12px;height:14px;left:calc((var(--a) + 16)*2.04%);width:calc((var(--b) - var(--a))*2.04%);background:#5d7586;transition:transform .25s}
+.ci i::after{content:"";position:absolute;left:50%;top:-6px;width:4px;height:26px;margin-left:-2px;background:#eef4f8}
+.ci span{position:absolute;z-index:1;top:34px;background:#152a3a;padding:2px 6px 2px 0;left:calc((var(--a) + 16)*2.04%);white-space:nowrap}
+.ci .yes{color:#fff;font-weight:600}.ci .yes i{background:#f4553a}.ci .yes span,.ci .r span{left:auto;right:calc((33 - var(--b))*2.04%)}
+.ci::before{content:"";position:absolute;left:32.64%;top:-14px;bottom:-14px;border-left:2px dotted #6f8797}
+.axis{position:relative;height:1.5em;font-size:.85rem;color:#a9bac6;margin-top:22px}.axis span{position:absolute;left:32.64%;transform:translateX(-50%)}
+.ml:hover .yes i{transform:scaleY(1.7)}
+
+/* сертификаты */
+.cc{background:#cbc9da;color:#28264a}.cc h3{font:800 clamp(1.8rem,3.1vw,2.9rem)/1.06 Geologica}.cc .in{padding-block:clamp(36px,3.6vw,54px)}
+.fan{display:grid;grid-template-columns:repeat(13,1fr);gap:5px}.fan b{height:78px;display:grid;place-items:center;background:var(--c);transition:transform .25s}.fan svg{width:66%;fill:#191919}
+.fan b:nth-child(even){transform:translateY(8px)}.cc:hover .fan b{transform:translateY(8px)}.cc:hover .fan b:nth-child(even){transform:none}
+
+/* забыла */
+.zb{background:#f5b52e;color:#1b2024}.zb h3{font:900 clamp(3.2rem,7.2vw,6.5rem)/.88 "Sofia Sans Extra Condensed",Impact,sans-serif}
+.zb .in,.up .in{padding-bottom:0}.zb .txt{padding-bottom:clamp(84px,8vw,114px)}.up .txt{padding-bottom:clamp(60px,7vw,100px)}
+.cat{position:relative;align-self:stretch;pointer-events:none}.cat img{position:absolute;bottom:-14px;height:auto;clip-path:inset(-20px 0 14px);-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 96%,#0000);mask:linear-gradient(90deg,#0000,#000 7%,#000 96%,#0000);transition:translate .3s cubic-bezier(.3,1.5,.6,1)}
+.zb .cat img{width:min(142%,66vw);right:-17%}.up .cat img{width:min(104%,51vw);left:-9%}.p:hover .cat img{translate:0 -12px}
+
+/* что упало? */
+.up{background:#fff}.up h3{font:700 clamp(3rem,7.4vw,6.65rem)/.96 "PT Serif",Georgia,serif;letter-spacing:-.02em}
+.up .in{grid-template-columns:1.05fr .95fr;padding-top:clamp(60px,7vw,100px)}.up p{color:#4c5358}
+.up b{color:#c91f2e;font-weight:600}
+
+/* кинолог */
+.dog{background:#1d4b39;color:#f2f6ef}.dog h3{font:800 clamp(2rem,3.9vw,3.6rem)/1.06 Onest,sans-serif;letter-spacing:-.025em}.dog p{color:#cfddd2}
+.dog .go{color:#d9f24b}.say{display:grid;gap:10px;font:500 1.05rem/1.4 Onest,Geologica,sans-serif}
+.say span{background:#fff;color:#16211b;border-radius:14px;padding:12px 18px;justify-self:start}.say .me{justify-self:end;background:#d9f24b;transition:transform .3s cubic-bezier(.3,1.5,.6,1)}
+.dog:hover .me{transform:scale(1.12)}
+
+/* happy */
+.hp{background:#060606;color:#f2f2f2;overflow:hidden}.hp h3{font:800 clamp(3.4rem,9.6vw,9.4rem)/.9 "Martian Mono",monospace;letter-spacing:-.05em}
+.hp canvas{position:absolute;inset:0 0 0 auto;width:62%;height:100%}.hp .in{padding-block:clamp(70px,8.5vw,130px)}.hp .txt{position:relative}.hp p{margin-top:42px;color:#c4c4c4;font-family:"Martian Mono",monospace;font-size:.92rem}
+
+/* quietly */
+.qu{background:#f5f2ee radial-gradient(circle,#d8d2ca 1px,transparent 1.3px) 0 0/24px 24px;color:#2c2825;font-family:"IBM Plex Mono",monospace}
+.qu h3{font:500 clamp(2.6rem,5.6vw,5.2rem)/1 "IBM Plex Mono",monospace;letter-spacing:-.04em}.qu h3 span{color:#b0a99f}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.days svg{display:block;width:100%;height:auto;overflow:visible}
+
+footer{background:#f4553a}footer .in{padding-block:clamp(48px,6vw,90px)}
+footer p{font:900 clamp(3rem,9vw,8.4rem)/.88 "Sofia Sans Extra Condensed",Impact,sans-serif}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:30px;font-weight:600;font-size:1.15rem}
+
+@media(max-width:940px){
+body{font-size:17px}.top{flex-direction:column}h1{font-size:40.5vw;line-height:.74;white-space:normal;margin-top:44px}h1 span{display:block}
+.p .in,.up .in{grid-template-columns:minmax(0,1fr);gap:34px}.up .txt{order:-1}
+.zb .txt,.up .txt{padding-bottom:0}.cat img,.zb .cat img,.up .cat img{position:relative;inset:auto;display:block;width:112%;max-width:none;margin:0 -6% -14px}.up .cat{margin-top:-46px}
+.hp canvas{width:100%;inset:auto 0 0;height:330px}.hp .in{padding-block:56px 350px}.fan{gap:3px}.fan b{height:52px}
+}
+@media(max-width:420px){.ci li:first-child span{left:auto;right:0;padding-right:0}}
+@media(prefers-reduced-motion:reduce){*,::after{transition:none!important}}
+</style></head><body>
+<header><div class="in">
+<div class="top"><p>Занимаюсь машинным обучением и анализом данных, учусь в&nbsp;ШАД МТС. А&nbsp;ещё делаю ботов: один знакомит кинолога с&nbsp;собаками, другой матерится, третий следит, не&nbsp;упало&nbsp;ли&nbsp;что.</p>
+<nav aria-label="Контакты"><a href="https://t.me/siderisSA">Telegram</a><a href="https://github.com/sideris-hub">GitHub</a></nav></div>
+<h1><span>Sofa </span><span>Sideris</span></h1></div></header>
+<main>
+<h2 class="sr">Машинное обучение</h2>
+<article class="p ml"><div class="in"><div><h3><a href="/shad-intensives/">Из четырёх экспериментов запускать стоит один</a></h3>
+<p>A/B-тесты на&nbsp;78&nbsp;000 пользователей, рекомендации музыки и&nbsp;защита AI-агента. Мои решения с&nbsp;двух интенсивов Школы анализа данных Яндекса.</p></div>
+<div><ol class="ci" aria-label="Прибавка маржи на пользователя, 95% интервалы">
+<li style="--a:7.6;--b:17.1"><i></i><span>+12 ₽, но люди жалуются</span></li>
+<li style="--a:-8.4;--b:1.8"><i></i><span>−3 ₽, не выросло</span></li>
+<li class="yes" style="--a:21;--b:31"><i></i><span>+26 ₽, запускаем</span></li>
+<li style="--a:-14.6;--b:-6.4"><i></i><span>−11 ₽, стало хуже</span></li></ol>
+<div class="axis" aria-hidden="true"><span>0 ₽</span></div></div></div></article>
+<article class="p cc"><div class="in"><h3><a href="/claude-courses/">13 курсов Anthropic о&nbsp;Claude</a></h3>
+<div class="fan" aria-hidden="true"><b style="--c:#6a9bcc"><svg viewBox="0 0 24 24"><path id="an" d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></svg></b><b style="--c:#bcd1ca"><svg viewBox="0 0 24 24"><use href="#an"/></svg></b><b style="--c:#fff"><svg viewBox="0 0 24 24"><use href="#an"/></svg></b><b style="--c:#6a9bcc"><svg viewBox="0 0 24 24"><use href="#an"/></svg></b><b style="--c:#e3a08a"><svg viewBox="0 0 24 24"><use href="#an"/></svg></b><b style="--c:#bcd1ca"><svg viewBox="0 0 24 24"><use href="#an"/></svg></b><b style="--c:#6a9bcc"><svg viewBox="0 0 24 24"><use href="#an"/></svg></b><b style="--c:#fff"><svg viewBox="0 0 24 24"><use href="#an"/></svg></b><b style="--c:#bcd1ca"><svg viewBox="0 0 24 24"><use href="#an"/></svg></b><b style="--c:#e3a08a"><svg viewBox="0 0 24 24"><use href="#an"/></svg></b><b style="--c:#6a9bcc"><svg viewBox="0 0 24 24"><use href="#an"/></svg></b><b style="--c:#fff"><svg viewBox="0 0 24 24"><use href="#an"/></svg></b><b style="--c:#bcd1ca"><svg viewBox="0 0 24 24"><use href="#an"/></svg></b></div></div></article>
+<h2 class="sr">Другие проекты</h2>
+<article class="p zb"><div class="in"><div class="txt"><h3><a href="/reminder-bot/">Напомнит. И&nbsp;добрее не&nbsp;станет</a></h3>
+<p>Пишешь боту «завтра в&nbsp;10 позвонить маме». Не&nbsp;сделаешь, придёт ещё три раза. Осторожно: матерится.</p><a class="go" href="https://t.me/sidremind_bot">Открыть бота</a></div>
+<div class="cat"><img src="img/zabyla.webp" width="736" height="532" alt="Грустный котёнок перед микрофонами"></div></div></article>
+<article class="p up"><div class="in"><div class="cat"><img src="img/upalo.webp" width="1030" height="880" alt="Кот хохочет и держится за голову перед микрофонами"></div>
+<div class="txt"><h3><a href="/chto-upalo-bot/">Что упало?</a></h3>
+<p>Бот проверяет сайты и&nbsp;пишет, когда какой-то <b>упал</b>, когда поднялся и&nbsp;сколько лежал. За&nbsp;этой страницей он тоже следит.</p><a class="go" href="https://t.me/chto_upalo_bot">Открыть бота</a></div></div></article>
+<article class="p dog"><div class="in"><div><h3><a href="/kinolog-bot/">Бот, который знакомит кинолога с&nbsp;собакой до&nbsp;встречи</a></h3>
+<p>33 вопроса о&nbsp;характере и&nbsp;привычках, и&nbsp;анкета сразу у&nbsp;кинолога.</p><a class="go" href="https://t.me/MorganWhiskey_bot">Открыть бота</a></div>
+<div class="say" aria-hidden="true"><span>Порода собаки</span><span class="me">корги</span><span>Зооагрессия (агрессия к&nbsp;другим животным)</span><span class="me">нет</span></div></div></article>
+<article class="p hp"><canvas aria-hidden="true"></canvas><div class="in"><div class="txt"><h3><a href="/happy/" lang="en">happy</a></h3>
+<p>Открытки из&nbsp;живого ASCII. Пишешь пару слов и&nbsp;отправляешь ссылкой.</p></div></div></article>
+<article class="p qu"><div class="in"><div><h3><a href="/quietly/" lang="en"><span aria-hidden="true"># </span>quietly</a></h3>
+<p>Доска задач и&nbsp;календарь настроения. Чем тяжелее день, тем плотнее карандаш.</p></div><div class="days" aria-hidden="true"></div></div></article>
+</main>
+<footer><div class="in"><p>Напиши мне, я&nbsp;не&nbsp;матерюсь</p><nav aria-label="Связь"><a href="https://t.me/siderisSA">Telegram: @siderisSA</a><a href="https://github.com/sideris-hub">GitHub</a></nav></div></footer>
+<script>
+// сердце из букв, как в happy
+{const c=document.querySelector('canvas'),x=c.getContext('2d'),S=' ..:;+*og2Z$0@',still=matchMedia('(prefers-reduced-motion:reduce)').matches;let on=0,w,h,last=0
+const size=()=>{const d=Math.min(devicePixelRatio,2);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);draw(1200)}
+const draw=t=>{x.clearRect(0,0,w,h);x.font='700 13px "Martian Mono",monospace';x.fillStyle='#f2f2f2';const k=Math.min(w*.36,h*.35)*(1+.035*Math.sin(t/420)),X=9.5,Y=13
+for(let j=0;j<h/Y;j++)for(let i=0;i<w/X;i++){const u=(i*X-w*.55)/k,v=-(j*Y-h*.47)/k,q=u*u+v*v-1,f=q*q*q-u*u*v*v*v,n=Math.abs(Math.sin(i*127.1+j*311.7)*43758.5)%1,z=.5+.5*Math.sin(t/900+n*6.3+u*2)
+let a=f<0?.35+.65*z*Math.min(1,.45-f*1.4):n>.955?.12+.2*z:0;if(a<=0||f<0&&n<.13)continue
+x.globalAlpha=f<0?Math.min(1,.3+a*.8):a;x.fillText(S[Math.min(S.length-1,1+Math.floor(a*(S.length-1)))],i*X,j*Y)}}
+const loop=t=>{if(!on)return;if(t-last>70){last=t;draw(t)}requestAnimationFrame(loop)}
+new ResizeObserver(size).observe(c);document.fonts?.ready.then(()=>draw(1200));if(!still)new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on)requestAnimationFrame(loop)}).observe(c)}
+// дни из quietly
+{const F={a:'M8.6 14.2q2.4-3.4 4.6-.2M18.9 14q2.3-3.2 4.6.2M8.8 18.4q7.4 9.4 14.6-.1q-7.2 1.8-14.6.1',b:'M11.4 12.6v1.5M20.7 12.5v1.6M9.9 18.6q6.3 5.6 12.4-.2',c:'M11.4 12.6v1.5M20.7 12.5v1.6M10.4 20.3q5.6-.5 11.4.1',d:'M11.4 12.6v1.5M20.7 12.5v1.6M10.6 21.6q2.6-2.4 5.4-1.3t5.8-1.2',e:'M8.8 12.4q2.2 2.8 4.6.3M18.8 12.6q2.2 2.6 4.5-.2M10.2 22.8q5.8-6 11.8.1'},G={b:13,c:8,d:5,e:5}
+document.querySelector('.days').innerHTML='bacbdcaabebcabdcbeaba'.split('').map((m,i)=>{let s='';const g=G[m];if(g)for(let k=-80;k<80;k+=g){const o=((i*7+k*3)%5-2)*.5;s+=`M${k+o} 82Q${k+42} ${40+o} ${k+82-o} -2`}
+if(m=='e')for(let k=0;k<160;k+=7)s+=`M${k-80} -2L${k} 82`
+return `<svg viewBox="0 0 80 80" fill="none" stroke="#2c2825" stroke-linecap="round"><clipPath id="d${i}"><rect x="1" y="1" width="78" height="78" rx="11"/></clipPath><rect x="1" y="1" width="78" height="78" rx="11" fill="#faf8f5" stroke="#b0a99f"/><path clip-path="url(#d${i})" d="${s}" opacity=".36" stroke-width="${m=='e'?1.5:1.1}"/><g transform="translate(18 18) scale(1.38)" stroke-width="1.5"><circle cx="16" cy="16" r="13.2" fill="#faf8f5"/><path d="${F[m]}"/></g></svg>`}).join('')}
+</script></body></html>
